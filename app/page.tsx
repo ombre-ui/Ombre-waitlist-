@@ -24,7 +24,6 @@ export default function Home() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "loading") return;
-
     setStatus("loading");
     setMessage("");
 
@@ -32,36 +31,19 @@ export default function Home() {
       const response = await fetch(FUNCTION_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          source,
-          use_case: useCase,
-          website,
-        }),
+        body: JSON.stringify({ email, source, use_case: useCase, website }),
       });
-
       const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data?.error || "We couldn't join the waitlist.");
-      }
+      if (!response.ok) throw new Error(data?.error || "We couldn't join the waitlist.");
 
       setStatus("success");
-      setMessage(
-        data?.alreadyJoined
-          ? "You're already on the list."
-          : "You're in. We'll keep you posted."
-      );
+      setMessage(data?.alreadyJoined ? "You're already on the list." : "You're in. We'll keep you posted.");
       setEmail("");
       setUseCase("");
       setWebsite("");
     } catch (error) {
       setStatus("error");
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again."
-      );
+      setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     }
   }
 
@@ -69,11 +51,11 @@ export default function Home() {
     <main className="page">
       <div className="ambient ambientOne" aria-hidden="true" />
       <div className="ambient ambientTwo" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
 
       <header className="nav">
         <div className="brand" aria-label="Ombre">
-          <span className="brandMark" aria-hidden="true">◐</span>
-          <span>Ombre</span>
+          <img src="/ombre-logo-transparent.png" alt="Ombre" className="brandLogo" />
         </div>
       </header>
 
@@ -94,53 +76,28 @@ export default function Home() {
           <form className="waitlist" onSubmit={handleSubmit}>
             <label className="srOnly" htmlFor="email">Email address</label>
             <input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="Enter your email"
-              autoComplete="email"
-              value={email}
+              id="email" name="email" type="email" placeholder="Enter your email"
+              autoComplete="email" value={email}
               onChange={(event) => setEmail(event.target.value)}
-              required
-              maxLength={254}
-              disabled={status === "loading"}
+              required maxLength={254} disabled={status === "loading"}
             />
-
-            <label className="srOnly" htmlFor="useCase">
-              What would you use AI for?
-            </label>
             <input
-              id="useCase"
-              name="useCase"
-              type="text"
+              id="useCase" name="useCase" type="text"
               placeholder="What would you use AI for? (optional)"
-              value={useCase}
-              onChange={(event) => setUseCase(event.target.value)}
-              maxLength={500}
-              className="optionalInput"
-              disabled={status === "loading"}
+              value={useCase} onChange={(event) => setUseCase(event.target.value)}
+              maxLength={500} className="optionalInput" disabled={status === "loading"}
             />
-
             <input
-              className="honeypot"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              value={website}
-              onChange={(event) => setWebsite(event.target.value)}
-              name="website"
+              className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true"
+              value={website} onChange={(event) => setWebsite(event.target.value)} name="website"
             />
-
             <button type="submit" disabled={status === "loading"}>
               {status === "loading" ? "Joining…" : "Join the waitlist"}
             </button>
           </form>
         )}
 
-        {status === "error" && (
-          <p className="formError" role="alert">{message}</p>
-        )}
-
+        {status === "error" && <p className="formError" role="alert">{message}</p>}
         <p className="note">Be first to know when Ombre is ready.</p>
       </section>
 
