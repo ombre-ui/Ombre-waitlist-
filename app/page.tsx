@@ -1,8 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
-import logo from "../ombre-logo-transparent.png";
 
 const FUNCTION_URL =
   "https://qlkukjcrtlutimvilizo.supabase.co/functions/v1/waitlist-signup";
@@ -56,14 +54,8 @@ export default function Home() {
       <div className="grain" aria-hidden="true" />
 
       <header className="nav">
-        <div className="brand">
-          <Image
-            src={logo}
-            alt="Ombre"
-            priority
-            sizes="64px"
-            style={{ width: 64, height: "auto", display: "block" }}
-          />
+        <div className="brand" aria-label="Ombre">
+          <span className="brandWordmark">Ombre</span>
         </div>
       </header>
 
