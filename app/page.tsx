@@ -83,9 +83,12 @@ export default function Home() {
             />
             <input
               id="useCase" name="useCase" type="text"
+              aria-label="What would you use AI for? (optional)"
               placeholder="What would you use AI for? (optional)"
               value={useCase} onChange={(event) => setUseCase(event.target.value)}
-              maxLength={500} className="optionalInput" disabled={status === "loading"}
+              maxLength={500}
+              className={email.trim() ? "optionalInput visible" : "optionalInput"}
+              disabled={status === "loading"}
             />
             <input
               className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true"
