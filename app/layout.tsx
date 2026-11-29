@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
@@ -16,10 +16,30 @@ const bodyFont = Manrope({
   display: "swap",
 });
 
+const title = "Ombre — Your AI team is coming";
+const description =
+  "Ombre brings General AI and specialized AI Mentors together around your work. Join the waitlist.";
+
 export const metadata: Metadata = {
-  title: "Ombre — Your AI team is coming",
-  description:
-    "Ombre brings General AI and specialized AI Mentors together around your work."
+  title,
+  description,
+  applicationName: "Ombre",
+  openGraph: {
+    title,
+    description,
+    siteName: "Ombre",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#060403",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
