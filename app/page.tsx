@@ -4,8 +4,6 @@ import { FormEvent, useEffect, useState } from "react";
 
 const FUNCTION_URL =
   "https://qlkukjcrtlutimvilizo.supabase.co/functions/v1/waitlist-signup";
-const LOGO_URL =
-  "https://raw.githubusercontent.com/ombre-ui/Ombre-waitlist-/main/ombre-logo-transparent.png";
 
 const validSources = new Set(["youtube", "instagram", "facebook"]);
 
@@ -57,7 +55,7 @@ export default function Home() {
 
       <header className="nav">
         <div className="brand" aria-label="Ombre">
-          <img src={LOGO_URL} alt="Ombre" className="brandLogo" />
+          <span className="brandWordmark">Ombre</span>
         </div>
       </header>
 
