@@ -102,6 +102,9 @@ export default function Home() {
 
         {status === "error" && <p className="formError" role="alert">{message}</p>}
         <p className="note">Be first to know when Ombre is ready.</p>
+        <p className="note" style={{ marginTop: 6 }}>
+          We&apos;ll only email you about Ombre. No spam.
+        </p>
       </section>
 
       <footer className="footer">
